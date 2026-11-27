@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+config TIMER_RP2350
+    bool
+    select CLK
+    select RESET
+    help
+      Clock source and clock event device on the RP2350 1 MHz timer,
+      using Alarm 0. Selected by the SoC.
+
+config TIMER_RP2350_IRQ_PRIO
+    int "Interrupt priority"
+    default 0
+    depends on TIMER_RP2350
+    help
+      Priority of the timer alarm interrupt.
