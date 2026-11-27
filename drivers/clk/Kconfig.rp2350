@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+config CLK_RP2350
+    bool "RP2350 clock controller"
+    default y
+    depends on DT_HAS_RASPBERRYPI_RP2350_CLOCKS_ENABLED
+    select CLK_FIXED
+    select RESET
+    help
+      Clock controller of the Raspberry Pi RP2350.

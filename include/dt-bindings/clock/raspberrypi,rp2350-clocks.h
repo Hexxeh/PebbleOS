@@ -1,0 +1,20 @@
+/* SPDX-FileCopyrightText: 2026 Core Devices LLC */
+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+
+#ifndef _DT_BINDINGS_CLOCK_RASPBERRYPI_RP2350_CLOCKS_H
+#define _DT_BINDINGS_CLOCK_RASPBERRYPI_RP2350_CLOCKS_H
+
+#define RP2350_CLK_ROSC     0
+#define RP2350_CLK_XOSC     1
+#define RP2350_CLK_PLL_SYS  2
+#define RP2350_CLK_PLL_USB  3
+#define RP2350_CLK_REF      4
+#define RP2350_CLK_SYS      5
+#define RP2350_CLK_PERI     6
+#define RP2350_CLK_USB      7
+#define RP2350_CLK_ADC      8
+#define RP2350_CLK_TIMER0   9
+#define RP2350_CLK_TIMER1   10
+#define RP2350_CLK_WATCHDOG 11
+
+#endif /* _DT_BINDINGS_CLOCK_RASPBERRYPI_RP2350_CLOCKS_H */

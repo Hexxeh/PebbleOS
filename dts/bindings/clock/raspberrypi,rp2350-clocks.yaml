@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/clock/raspberrypi,rp2350-clocks.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Raspberry Pi RP2350 clock controller
+
+maintainers:
+  - Liam McLoughlin <hexxeh@hexxeh.net>
+
+description: |
+  Controls the RP2350 crystal oscillator (XOSC), system and USB PLLs
+  (PLL_SYS and PLL_USB), clock generators (clk_ref, clk_sys, clk_peri,
+  clk_usb, clk_adc) and microsecond tick generators (TICKS). Clock
+  specifiers take one cell, an ID from
+  <dt-bindings/clock/raspberrypi,rp2350-clocks.h>.
+
+properties:
+  compatible:
+    const: raspberrypi,rp2350-clocks
+
+  reg:
+    items:
+      - description: CLOCKS registers
+      - description: XOSC registers
+      - description: PLL_SYS registers
+      - description: PLL_USB registers
+      - description: TICKS registers
+
+  reg-names:
+    items:
+      - const: clocks
+      - const: xosc
+      - const: pll_sys
+      - const: pll_usb
+      - const: ticks
+
+  "#clock-cells":
+    const: 1
+
+  clocks:
+    maxItems: 1
+    description: External reference crystal (XOSC)
+
+  resets:
+    items:
+      - description: PLL_SYS reset
+      - description: PLL_USB reset
+
+  reset-names:
+    items:
+      - const: pll_sys
+      - const: pll_usb
+
+required:
+  - compatible
+  - reg
+  - reg-names
+  - "#clock-cells"
+  - clocks
+  - resets
+  - reset-names
+
+additionalProperties: false
+
+examples:
+  - |
+    #include <dt-bindings/clock/raspberrypi,rp2350-clocks.h>
+    #include <dt-bindings/reset/raspberrypi,rp2350-resets.h>
+
+    clocks: clock-controller@40010000 {
+        compatible = "raspberrypi,rp2350-clocks";
+        reg = <0x40010000 0x1000>,
+              <0x40048000 0x1000>,
+              <0x40050000 0x1000>,
+              <0x40058000 0x1000>,
+              <0x40108000 0x1000>;
+        reg-names = "clocks", "xosc", "pll_sys", "pll_usb", "ticks";
+        #clock-cells = <1>;
+        clocks = <&xosc>;
+        resets = <&resets RP2350_RST_PLL_SYS>, <&resets RP2350_RST_PLL_USB>;
+        reset-names = "pll_sys", "pll_usb";
+        assigned-clocks = <&clocks RP2350_CLK_PLL_SYS>,
+                          <&clocks RP2350_CLK_PLL_USB>,
+                          <&clocks RP2350_CLK_REF>,
+                          <&clocks RP2350_CLK_SYS>;
+        assigned-clock-parents = <0>, <0>,
+                                 <&clocks RP2350_CLK_XOSC>,
+                                 <&clocks RP2350_CLK_PLL_SYS>;
+        assigned-clock-rates = <150000000>, <48000000>;
+    };
