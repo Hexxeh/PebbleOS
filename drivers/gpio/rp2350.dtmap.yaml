@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+compatible: raspberrypi,rp2350-gpio
+config: GPIO_RP2350
+class: [gpio, intc]
+define: PBL_GPIO_RP2350_DEFINE
+symbol:
+  gpio: "{sym}"
+  intc: "{sym}_intc"
+args:
+  - name: true
+  - reg: 0
+  - reg: 1
+  - reg: 2
+  - irq: 0
+  - reset: 0
+  - reset: 1
+  - prop: ngpios
+    default: 30

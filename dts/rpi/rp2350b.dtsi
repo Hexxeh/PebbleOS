@@ -3,3 +3,7 @@
 
 // QFN-80 package with 48 Bank 0 GPIOs.
 #include "rp2350.dtsi"
+
+&gpio0 {
+	ngpios = <48>;
+};

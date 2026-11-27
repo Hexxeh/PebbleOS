@@ -107,5 +107,18 @@
 			resets = <&resets RP2350_RST_TIMER1>;
 			status = "disabled";
 		};
+
+		gpio0: gpio@d0000000 {
+			compatible = "raspberrypi,rp2350-gpio";
+			reg = <0xd0000000 0x1000>, <0x40028000 0x1000>, <0x40038000 0x1000>;
+			reg-names = "sio", "io", "pads";
+			interrupts = <21>;
+			resets = <&resets RP2350_RST_IO_BANK0>, <&resets RP2350_RST_PADS_BANK0>;
+			reset-names = "io", "pads";
+			gpio-controller;
+			#gpio-cells = <2>;
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
 	};
 };

@@ -1,0 +1,95 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/gpio/raspberrypi,rp2350-gpio.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Raspberry Pi RP2350 GPIO controller
+
+maintainers:
+  - Liam McLoughlin <hexxeh@hexxeh.net>
+
+description: |
+  Single-cycle IO (SIO) GPIO controller for Bank 0 pins on the RP2350, with
+  pin interrupts routed through IO_BANK0 (IO_IRQ_BANK0) and pad configuration
+  through PADS_BANK0. Interrupt specifiers take two cells: pin number and
+  trigger flags from <dt-bindings/interrupt-controller/irq.h>.
+
+properties:
+  compatible:
+    const: raspberrypi,rp2350-gpio
+
+  reg:
+    items:
+      - description: SIO registers
+      - description: IO_BANK0 registers
+      - description: PADS_BANK0 registers
+
+  reg-names:
+    items:
+      - const: sio
+      - const: io
+      - const: pads
+
+  interrupts:
+    maxItems: 1
+    description: IO_IRQ_BANK0 summary interrupt
+
+  resets:
+    items:
+      - description: IO_BANK0 reset
+      - description: PADS_BANK0 reset
+
+  reset-names:
+    items:
+      - const: io
+      - const: pads
+
+  gpio-controller: true
+
+  "#gpio-cells":
+    const: 2
+
+  ngpios:
+    minimum: 1
+    maximum: 48
+
+  gpio-reserved-ranges: true
+
+  interrupt-controller: true
+
+  "#interrupt-cells":
+    const: 2
+
+required:
+  - compatible
+  - reg
+  - reg-names
+  - interrupts
+  - resets
+  - reset-names
+  - gpio-controller
+  - "#gpio-cells"
+  - interrupt-controller
+  - "#interrupt-cells"
+
+additionalProperties: false
+
+examples:
+  - |
+    #include <dt-bindings/reset/raspberrypi,rp2350-resets.h>
+
+    gpio0: gpio@d0000000 {
+        compatible = "raspberrypi,rp2350-gpio";
+        reg = <0xd0000000 0x1000>, <0x40028000 0x1000>, <0x40038000 0x1000>;
+        reg-names = "sio", "io", "pads";
+        interrupts = <21>;
+        resets = <&resets RP2350_RST_IO_BANK0>, <&resets RP2350_RST_PADS_BANK0>;
+        reset-names = "io", "pads";
+        gpio-controller;
+        #gpio-cells = <2>;
+        ngpios = <30>;
+        interrupt-controller;
+        #interrupt-cells = <2>;
+    };
