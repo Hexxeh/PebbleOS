@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+compatible: raspberrypi,rp2350-watchdog
+config: WATCHDOG_RP2350
+class: device
+symbol: pbl_watchdog_rp2350
+define: PBL_WATCHDOG_RP2350_DEFINE
+args:
+  - name: true
+  - reg: 0
+  - reg: 1
+  - clock: 0

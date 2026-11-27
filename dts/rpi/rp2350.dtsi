@@ -127,5 +127,12 @@
 			interrupts = <39>;
 			resets = <&resets RP2350_RST_TRNG>;
 		};
+
+		watchdog: watchdog@400d8000 {
+			compatible = "raspberrypi,rp2350-watchdog";
+			reg = <0x400d8000 0x1000>, <0x40018000 0x1000>;
+			reg-names = "watchdog", "psm";
+			clocks = <&clocks RP2350_CLK_WATCHDOG>;
+		};
 	};
 };
