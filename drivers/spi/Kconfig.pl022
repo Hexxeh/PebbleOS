@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+config SPI_PL022
+    bool "Arm PL022 SPI controller"
+    default y
+    depends on DT_HAS_ARM_PL022_ENABLED
+    select CLK
+    select DMA
+    select GPIO
+    select PINCTRL
+    select RESET
+    help
+      Support for the Arm PrimeCell PL022 SSP/SPI master controller.
+
+config SPI_PL022_IRQ_PRIO
+    int "Interrupt priority"
+    default 1
+    depends on SPI_PL022
+    help
+      Priority of the SPI controller interrupt.
