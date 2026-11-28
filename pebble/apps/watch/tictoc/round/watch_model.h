@@ -6,7 +6,7 @@
 #include <applib/fonts/fonts.h>
 #include <applib/graphics/gtypes.h>
 
-#ifdef CONFIG_PLATFORM_GABBRO
+#if defined(CONFIG_PLATFORM_GABBRO) || defined(CONFIG_PLATFORM_KRYPTONITE)
 
 #define LOCAL_HOUR_HAND_LENGTH_DEFAULT    74
 #define LOCAL_HOUR_HAND_THICKNESS_DEFAULT 9

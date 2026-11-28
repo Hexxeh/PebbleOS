@@ -17,8 +17,12 @@
 // On round the icon column's right edge is EV_CARD_PAD inside the cards' inner arc at the icon's
 // top row. EV_ICON_HALF_CHORD is that arc's half-chord there, which expanded_view.c checks
 // against the display size.
-#define EV_ICON_Y          PBL_IF_ROUND_ELSE(44, (EV_SMALL_RECT ? 20 : 30))
+#define EV_ICON_Y PBL_IF_ROUND_ELSE(44, (EV_SMALL_RECT ? 20 : 30))
+#if PBL_DISPLAY_WIDTH == 240
+#define EV_ICON_HALF_CHORD 84
+#else
 #define EV_ICON_HALF_CHORD 89
+#endif
 #define EV_ICON_X(W)                                                             \
   PBL_IF_ROUND_ELSE(((W) / 2 + EV_ICON_HALF_CHORD - EV_CARD_PAD - EV_ICON_SIZE), \
                     ((W) - EV_CARD_X - EV_CARD_PAD - EV_ICON_SIZE))

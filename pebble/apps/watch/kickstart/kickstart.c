@@ -30,8 +30,8 @@
 // that is nearest in size.
 #define EMERY_SCREEN_RES  (PBL_RECT && PBL_DISPLAY_HEIGHT >= 228)
 #define BASALT_SCREEN_RES (PBL_RECT && PBL_DISPLAY_HEIGHT < 228)
-#define CHALK_SCREEN_RES  (PBL_ROUND && PBL_DISPLAY_WIDTH < 260)
-#define GABBRO_SCREEN_RES (PBL_ROUND && PBL_DISPLAY_WIDTH >= 260)
+#define CHALK_SCREEN_RES  (PBL_ROUND && PBL_DISPLAY_WIDTH < 220)
+#define GABBRO_SCREEN_RES (PBL_ROUND && PBL_DISPLAY_WIDTH >= 220)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // UI Utils
