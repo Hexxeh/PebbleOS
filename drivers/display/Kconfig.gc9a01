@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+config DISPLAY_GC9A01
+    bool "GalaxyCore GC9A01 SPI display"
+    default y
+    depends on DT_HAS_GALAXYCORE_GC9A01_ENABLED
+    select GPIO
+    select KERNEL_SYS_WORKQ
+    select SPI
+    help
+      Support for TFT panels driven by the GalaxyCore GC9A01 controller
+      over 4-wire SPI. The panel runs in RGB565.
+
+choice DISPLAY_GC9A01_FORMAT
+    prompt "Framebuffer format"
+    default DISPLAY_GC9A01_FORMAT_ARGB2222
+    depends on DISPLAY_GC9A01
+    help
+      Format of the framebuffers the display takes, whatever the one its
+      panel is written in.
+
+config DISPLAY_GC9A01_FORMAT_ARGB2222
+    bool "ARGB2222"
+    help
+      8 bits per pixel, the Pebble color format.
+
+config DISPLAY_GC9A01_FORMAT_RGB565
+    bool "RGB565"
+    help
+      16 bits per pixel.
+
+endchoice
+
+config DISPLAY_GC9A01_CHUNK_ROWS
+    int "Rows per RGB565 conversion buffer"
+    default 8
+    range 1 240
+    depends on DISPLAY_GC9A01_FORMAT_ARGB2222
+    help
+      Number of rows converted into each ping-pong staging buffer. Two
+      buffers are allocated so the CPU can convert the next chunk while
+      SPI/DMA transmits the current one.

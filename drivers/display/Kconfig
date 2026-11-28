@@ -19,6 +19,7 @@ config DISPLAY_UPDATE_TIMEOUT_MS
 rsource "Kconfig.sf32lb_lcdc"
 rsource "Kconfig.sf32lb57_lcdc"
 rsource "Kconfig.stm32_ltdc"
+rsource "Kconfig.gc9a01"
 rsource "Kconfig.sharp_memory"
 rsource "Kconfig.qemu"
 rsource "Kconfig.sdl"

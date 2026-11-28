@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+compatible: galaxycore,gc9a01
+config: DISPLAY_GC9A01
+class: display
+define: PBL_DISPLAY_GC9A01_DEFINE
+header: pbl/drivers/display/gc9a01.h
+args:
+  - name: true
+  - parent: spi
+  - reg: 0
+  - prop: spi-max-frequency
+  - flags:
+      spi-cpha: PBL_SPI_CPHA
+      spi-cpol: PBL_SPI_CPOL
+      spi-cs-high: PBL_SPI_CS_HIGH
+  - gpio: dc
+  - gpio: reset
+  - prop: rotation
+    default: 0
+  - prop: hactive
+    child: panel-timing
+  - prop: vactive
+    child: panel-timing
+  - prop: hback-porch
+    child: panel-timing
+  - prop: vback-porch
+    child: panel-timing
+  - prop: galaxycore,round-mask
+    cells: 1
+    item: "{0}"
+    optional: true
