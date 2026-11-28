@@ -45,7 +45,25 @@ def enabled(config, key):
     return config.get(key) == "y"
 
 
-def max_resources_size(config):
+def _flash_regions(config_path):
+    sys.path.insert(0, os.path.join(REPO_ROOT, "tools", "libs", "pbl-cli"))
+    from pbl import flash_layout
+    from pbl.build import BuildDir
+
+    build = BuildDir(os.path.dirname(os.path.abspath(config_path)), REPO_ROOT)
+    return flash_layout.regions(build)
+
+
+def max_resources_size(config, config_path):
+    sys.path.insert(0, os.path.join(REPO_ROOT, "tools", "libs", "pbl-cli"))
+    from pbl.errors import CommandContextError
+
+    try:
+        regions = _flash_regions(config_path)
+    except (CommandContextError, FileNotFoundError):
+        regions = {}
+    if "SYSTEM_RESOURCES_BANK_0" in regions:
+        return regions["SYSTEM_RESOURCES_BANK_0"][1]
     if enabled(config, "CONFIG_SOC_NRF52"):
         return 1024 * BYTES_PER_K
     if enabled(config, "CONFIG_SOC_SF32LB52") or enabled(config, "CONFIG_QEMU"):
@@ -62,7 +80,7 @@ def version_info():
 
 def cmd_size_resources(args):
     config = read_config(args.config)
-    maximum = max_resources_size(config)
+    maximum = max_resources_size(config, args.config)
     actual = os.path.getsize(args.pbpack)
 
     bar_width = 20
@@ -181,12 +199,7 @@ def cmd_qemu_image_micro(args):
 
 
 def qemu_resources_offset(config_path):
-    sys.path.insert(0, os.path.join(REPO_ROOT, "tools", "libs", "pbl-cli"))
-    from pbl import flash_layout
-    from pbl.build import BuildDir
-
-    build = BuildDir(os.path.dirname(os.path.abspath(config_path)), REPO_ROOT)
-    regions = flash_layout.regions(build)
+    regions = _flash_regions(config_path)
     if "SYSTEM_RESOURCES_BANK_0" not in regions:
         sys.exit("qemu-image-spi: the board has no system-resources-bank-0 partition")
     return regions["SYSTEM_RESOURCES_BANK_0"][0]
