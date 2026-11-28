@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+compatible: raspberrypi,rp2350-adc
+config: ADC_RP2350
+class: adc
+define: PBL_ADC_RP2350_DEFINE
+provides:
+  io-channel: "PBL_ADC_CHANNEL(&{sym}, {0})"
+  adc: "&{sym}"
+args:
+  - name: true
+  - reg: 0
+  - clock: 0
+  - reset: 0
+  - prop: regulator-min-microvolt
+    of: vref-supply
+  - prop: raspberrypi,temp-channel

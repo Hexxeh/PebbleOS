@@ -7,3 +7,7 @@
 &gpio0 {
 	ngpios = <30>;
 };
+
+&adc {
+	raspberrypi,temp-channel = <4>;
+};

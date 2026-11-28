@@ -1,0 +1,27 @@
+/* SPDX-FileCopyrightText: 2026 Core Devices LLC */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+#pragma once
+
+#include <pbl/util/bits.h>
+
+#define RP2350_ADC_CS_OFFSET     0x0000U
+#define RP2350_ADC_RESULT_OFFSET 0x0004U
+#define RP2350_ADC_FCS_OFFSET    0x0008U
+#define RP2350_ADC_FIFO_OFFSET   0x000cU
+#define RP2350_ADC_DIV_OFFSET    0x0010U
+#define RP2350_ADC_INTR_OFFSET   0x0014U
+#define RP2350_ADC_INTE_OFFSET   0x0018U
+#define RP2350_ADC_INTF_OFFSET   0x001cU
+#define RP2350_ADC_INTS_OFFSET   0x0020U
+
+#define RP2350_ADC_CS_EN          PBL_BIT(0)
+#define RP2350_ADC_CS_TS_EN       PBL_BIT(1)
+#define RP2350_ADC_CS_START_ONCE  PBL_BIT(2)
+#define RP2350_ADC_CS_START_MANY  PBL_BIT(3)
+#define RP2350_ADC_CS_READY       PBL_BIT(8)
+#define RP2350_ADC_CS_ERR         PBL_BIT(9)
+#define RP2350_ADC_CS_ERR_STICKY  PBL_BIT(10)
+#define RP2350_ADC_CS_AINSEL_MASK PBL_GENMASK(15, 12)
+
+#define RP2350_ADC_RESULT_MASK PBL_GENMASK(11, 0)
