@@ -12,6 +12,7 @@ rsource "Kconfig.nrf5"
 rsource "Kconfig.nrf54l"
 rsource "Kconfig.sf32lb"
 rsource "Kconfig.stm32"
+rsource "Kconfig.rp2350"
 rsource "Kconfig.qemu"
 rsource "Kconfig.posix"
 

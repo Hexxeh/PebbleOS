@@ -8,6 +8,7 @@ config SOC_RP2350
     select ARMV8_M_DSP
     select CPU_HAS_FPU
     select PINCTRL
+    select SOC_HAS_UNIQUE_ID
     select TIMER_RP2350
     help
       Raspberry Pi RP2350 series, selected by its package variants. Runs
