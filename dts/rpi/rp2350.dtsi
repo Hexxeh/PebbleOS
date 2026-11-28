@@ -143,5 +143,13 @@
 			#io-channel-cells = <1>;
 			status = "disabled";
 		};
+
+		rtc: rtc@40100000 {
+			compatible = "raspberrypi,rp2350-powman-rtc";
+			reg = <0x40100000 0x1000>;
+			interrupts = <45>;
+			clocks = <&clocks RP2350_CLK_XOSC>;
+			status = "disabled";
+		};
 	};
 };
