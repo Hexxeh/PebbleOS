@@ -1,0 +1,68 @@
+// SPDX-FileCopyrightText: 2026 Core Devices LLC
+// SPDX-License-Identifier: Apache-2.0
+
+&flash0 {
+	partitions {
+		/delete-node/ partition@0;
+
+		partition@0 {
+			label = "code";
+			reg = <0x0 0x180000>;
+		};
+
+		partition@180000 {
+			label = "system-resources-bank-0";
+			reg = <0x180000 0x140000>;
+		};
+
+		partition@2c0000 {
+			label = "filesystem";
+			reg = <0x2c0000 0x0f0000>;
+		};
+
+		partition@3b0000 {
+			label = "debug-db";
+			reg = <0x3b0000 0x020000>;
+		};
+
+		partition@3d0000 {
+			label = "scratch";
+			reg = <0x3d0000 0x010000>;
+		};
+
+		partition@3e0000 {
+			label = "cd";
+			reg = <0x3e0000 0x010000>;
+		};
+
+		partition@3f0000 {
+			label = "safe-firmware";
+			reg = <0x3f0000 0x1000>;
+		};
+
+		partition@3f1000 {
+			label = "mfg-info";
+			reg = <0x3f1000 0x1000>;
+		};
+
+		partition@3f2000 {
+			label = "mfg-results";
+			reg = <0x3f2000 0x1000>;
+		};
+
+		partition@3f3000 {
+			label = "mfg-battery-state";
+			reg = <0x3f3000 0x1000>;
+		};
+
+		partition@3f4000 {
+			label = "tzinfo";
+			reg = <0x3f4000 0x1000>;
+		};
+
+		partition@3f5000 {
+			label = "shared-prf-storage";
+			reg = <0x3f5000 0x1000>;
+		};
+	};
+};

@@ -43,6 +43,9 @@
   - Nordic nRF54LM20 DK development kit
   - ```{thumbnail} nrf54lm20dk/images/nrf54lm20dk.webp
     ```
+* - [`rpi_pico2`](rpi_pico2/index.md)
+  - Raspberry Pi Pico 2 development board
+  -
 * - `qemu_flint`
   - Flint platform emulator (e.g. Pebble 2 Duo)
   -
@@ -78,4 +81,5 @@ nrf52840dk/index.md
 nrf52dk/index.md
 nrf54l15dk/index.md
 nrf54lm20dk/index.md
+rpi_pico2/index.md
 ```

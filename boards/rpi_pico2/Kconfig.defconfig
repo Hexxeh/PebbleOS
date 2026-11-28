@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+# 4 MiB external QSPI NOR flash on XIP.
+config FLASH_SIZE
+    default 0x400000
+
+config RESOURCES_BOARD
+    default "qemu_gabbro"

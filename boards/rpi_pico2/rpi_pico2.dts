@@ -1,0 +1,154 @@
+// SPDX-FileCopyrightText: 2026 Core Devices LLC
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+
+/dts-v1/;
+
+#include "rpi/rp2350a.dtsi"
+#include "rpi_pico2-pinctrl.dtsi"
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+
+/ {
+	model = "Raspberry Pi Pico 2";
+	compatible = "raspberrypi,pico2", "raspberrypi,rp2350a", "raspberrypi,rp2350";
+
+	xosc: clock-12000000 {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <12000000>;
+	};
+
+	v3v3: regulator-3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "v3v3";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+	};
+
+	buttons: gpio-keys {
+		compatible = "gpio-keys";
+
+		button-up {
+			label = "Up";
+			gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			linux,code = <KEY_UP>;
+			debounce-interval = <40>;
+		};
+
+		button-select {
+			label = "Select";
+			gpios = <&gpio0 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			linux,code = <KEY_SELECT>;
+			debounce-interval = <40>;
+		};
+
+		button-down {
+			label = "Down";
+			gpios = <&gpio0 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			linux,code = <KEY_DOWN>;
+			debounce-interval = <40>;
+		};
+
+		button-back {
+			label = "Back";
+			gpios = <&gpio0 5 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			linux,code = <KEY_BACK>;
+			debounce-interval = <40>;
+		};
+	};
+
+	flash0: flash@10000000 {
+		compatible = "raspberrypi,rp2350-flash";
+		reg = <0x10000000 0x400000>;
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			partition@0 {
+				label = "code";
+				reg = <0x0 0x400000>;
+			};
+		};
+	};
+};
+
+// PLL_SYS at 150 MHz for clk_sys and clk_peri; PLL_USB at 48 MHz for USB and ADC
+&clocks {
+	clocks = <&xosc>;
+	assigned-clocks = <&clocks RP2350_CLK_PLL_SYS>,
+			  <&clocks RP2350_CLK_PLL_USB>,
+			  <&clocks RP2350_CLK_REF>,
+			  <&clocks RP2350_CLK_SYS>,
+			  <&clocks RP2350_CLK_PERI>,
+			  <&clocks RP2350_CLK_USB>,
+			  <&clocks RP2350_CLK_ADC>;
+	assigned-clock-parents = <0>, <0>,
+				 <&clocks RP2350_CLK_XOSC>,
+				 <&clocks RP2350_CLK_PLL_SYS>,
+				 <&clocks RP2350_CLK_SYS>,
+				 <&clocks RP2350_CLK_PLL_USB>,
+				 <&clocks RP2350_CLK_PLL_USB>;
+	assigned-clock-rates = <150000000>, <48000000>;
+};
+
+&timer0 {
+	status = "okay";
+};
+
+&uart0 {
+	pinctrl-0 = <&uart0_default>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&adc {
+	vref-supply = <&v3v3>;
+	status = "okay";
+};
+
+&rtc {
+	status = "okay";
+};
+
+&spi1 {
+	pinctrl-0 = <&spi1_default>;
+	pinctrl-names = "default";
+	cs-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
+	dmas = <&dma0 1 RP2350_DMA_DREQ_SPI1_RX RP2350_DMA_PRIO_NORMAL>,
+	       <&dma0 0 RP2350_DMA_DREQ_SPI1_TX RP2350_DMA_PRIO_NORMAL>;
+	dma-names = "rx", "tx";
+	status = "okay";
+
+	display: display@0 {
+		compatible = "galaxycore,gc9a01";
+		reg = <0>;
+		spi-max-frequency = <60000000>;
+		dc-gpios = <&gpio0 8 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&gpio0 12 GPIO_ACTIVE_LOW>;
+		rotation = <0>;
+		galaxycore,round-mask = <104 98 93 89 86 83 80 77 75 72 70 68 66 64 62
+					 60 59 57 55 54 52 51 50 48 47 46 44 43 42 41
+					 40 39 38 36 35 34 33 33 32 31 30 29 28 27 26
+					 26 25 24 23 23 22 21 21 20 19 19 18 17 17 16
+					 16 15 14 14 13 13 12 12 11 11 11 10 10 9 9
+					 8 8 8 7 7 7 6 6 6 5 5 5 4 4 4
+					 4 3 3 3 3 2 2 2 2 2 1 1 1 1 1
+					 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0>;
+
+		panel-timing {
+			clock-frequency = <0>;
+			hactive = <240>;
+			vactive = <240>;
+			hback-porch = <0>;
+			hfront-porch = <0>;
+			hsync-len = <0>;
+			vback-porch = <0>;
+			vfront-porch = <0>;
+			vsync-len = <0>;
+		};
+	};
+};
