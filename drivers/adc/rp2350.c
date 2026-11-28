@@ -112,4 +112,4 @@ static const struct pbl_adc_ops s_adc_ops = {
     .clk = _clk, .rst = _rst, .vref_uv = (_vref_uv), .temp_channel = (_temp_channel),            \
   }
 
-#include PBL_DT_INSTANCES(raspberrypi_rp2350_adc)
+#include PBL_DT_INSTANCES(raspberrypi_rp2350_adc_adc)

@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+config TEMP_RP2350_ADC
+    bool "Raspberry Pi RP2350 ADC temperature sensor"
+    default y
+    depends on DT_HAS_RASPBERRYPI_RP2350_ADC_ENABLED
+    select ADC
+    select ADC_RP2350
+    help
+      On-die temperature sensor connected to an internal channel of the
+      RP2350 ADC.

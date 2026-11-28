@@ -16,6 +16,7 @@ config TEMP_SHELL
       The temp shell command, to read the die temperature.
 
 rsource "Kconfig.nrf5"
+rsource "Kconfig.rp2350_adc"
 rsource "Kconfig.sf32lb"
 rsource "Kconfig.stm32h7_adc"
 rsource "Kconfig.sim"

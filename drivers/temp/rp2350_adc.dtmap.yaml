@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+compatible: raspberrypi,rp2350-adc
+config: TEMP_RP2350_ADC
+class: temp
+symbol: "{sym}_temp"
+define: PBL_TEMP_RP2350_ADC_DEFINE
+args:
+  - name: true
+  - self: adc
+  - prop: raspberrypi,temp-channel
