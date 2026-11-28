@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+config FLASH_RP2350
+    bool "RP2350 XIP flash"
+    default y
+    depends on DT_HAS_RASPBERRYPI_RP2350_FLASH_ENABLED
+    select RAMFUNC
+    help
+      Support for the RP2350 XIP QSPI flash via the Boot ROM routines.

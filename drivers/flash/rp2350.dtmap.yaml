@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Core Devices LLC
+# SPDX-License-Identifier: Apache-2.0
+
+compatible: raspberrypi,rp2350-flash
+config: FLASH_RP2350
+class: flash
+define: PBL_FLASH_RP2350_DEFINE
+header: pbl/drivers/flash/rp2350.h
+args:
+  - name: true
+  - reg: 0
+  - size: 0
