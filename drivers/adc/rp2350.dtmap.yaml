@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Google LLC
+# SPDX-License-Identifier: Apache-2.0
+
+compatible: ["raspberrypi,rp2350a-adc", "raspberrypi,rp2350b-adc"]
+config: ADC_RP2350
+class: adc
+define: PBL_ADC_RP2350_DEFINE
+provides:
+  io-channel: "PBL_ADC_CHANNEL(&{sym}, {0})"
+  adc: "&{sym}"
+args:
+  - name: true
+  - reg: 0
+  - clock: 0
+  - reset: 0
+  - prop: regulator-min-microvolt
+    of: vref-supply
+  - compatible: true
+    values:
+      raspberrypi,rp2350a-adc: 4
+      raspberrypi,rp2350b-adc: 8
+  - pinctrl: default
+    optional: true

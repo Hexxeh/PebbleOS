@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Google LLC
+# SPDX-License-Identifier: Apache-2.0
+
+config ADC_RP2350
+    bool "Raspberry Pi RP2350 ADC"
+    default y
+    depends on DT_HAS_RASPBERRYPI_RP2350A_ADC_ENABLED || DT_HAS_RASPBERRYPI_RP2350B_ADC_ENABLED
+    select CLK
+    select PINCTRL
+    select RESET
+    help
+      12-bit SAR ADC of the RP2350, converting one channel at a time in
+      software-triggered mode.

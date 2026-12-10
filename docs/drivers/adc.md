@@ -18,4 +18,5 @@ the ADC structure and its operations.
 
 | Driver | Compatible | Kconfig |
 | --- | --- | --- |
+| Raspberry Pi RP2350 ADC | `raspberrypi,rp2350a-adc`, `raspberrypi,rp2350b-adc` | `CONFIG_ADC_RP2350` |
 | SiFli SF32LB57 GPADC | `sifli,sf32lb57-gpadc` | `CONFIG_ADC_SF32LB57_GPADC` |
