@@ -8,3 +8,7 @@
 	compatible = "raspberrypi,rp2350a-pinctrl";
 	ngpios = <30>;
 };
+
+&adc {
+	compatible = "raspberrypi,rp2350a-adc";
+};

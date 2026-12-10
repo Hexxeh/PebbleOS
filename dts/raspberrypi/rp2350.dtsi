@@ -225,5 +225,13 @@
 			clocks = <&ticks RP2350_TICK_WATCHDOG>;
 			raspberrypi,psm = <&psm>;
 		};
+
+		adc: adc@400a0000 {
+			reg = <0x400a0000 0x4000>;
+			clocks = <&clocks RP2350_CLK_ADC>;
+			resets = <&resets RP2350_RST_ADC>;
+			#io-channel-cells = <1>;
+			status = "disabled";
+		};
 	};
 };
