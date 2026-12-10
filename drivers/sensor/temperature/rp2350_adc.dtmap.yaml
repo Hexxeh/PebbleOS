@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Google LLC
+# SPDX-License-Identifier: Apache-2.0
+
+compatible: ["raspberrypi,rp2350a-adc", "raspberrypi,rp2350b-adc"]
+config: SENSOR_TEMP_RP2350_ADC
+class: sensor
+symbol: "{sym}_temp"
+define: PBL_TEMP_RP2350_ADC_DEFINE
+args:
+  - name: true
+  - self: adc
+  - compatible: true
+    values:
+      raspberrypi,rp2350a-adc: 4
+      raspberrypi,rp2350b-adc: 8

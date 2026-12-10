@@ -16,6 +16,7 @@ A temperature sensor reads a temperature, such as that of the die.
 | Driver | Compatible | Kconfig |
 | --- | --- | --- |
 | Nordic nRF5 | `nordic,nrf52832-temp` | `CONFIG_SENSOR_TEMP_NRF5` |
+| Raspberry Pi RP2350 ADC | `raspberrypi,rp2350a-adc`, `raspberrypi,rp2350b-adc` | `CONFIG_SENSOR_TEMP_RP2350_ADC` |
 | SiFli SF32LB | `sifli,sf32lb52-tsen` | `CONFIG_SENSOR_TEMP_SF32LB` |
 | STM32H7 ADC | `st,stm32h7-adc` | `CONFIG_SENSOR_TEMP_STM32H7_ADC` |
 | Simulator | — | `CONFIG_SENSOR_TEMP_SIM` |

@@ -142,4 +142,4 @@ static const struct pbl_adc_ops s_adc_ops = {
     .pinctrl = PBL_PINCTRL(_pinctrl, nullptr, 0),                                                \
   }
 
-#include PBL_DT_INSTANCES(rp2350)
+#include PBL_DT_INSTANCES(raspberrypi_rp2350a_adc_adc)
