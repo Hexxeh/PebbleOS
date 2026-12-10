@@ -8,5 +8,6 @@ integration:
   - asterix
   - obelix@pvt
   - stm32h747i_disco/m7
+  - rpi_pico2_w
   - nrf52840dk
   - nrf52dk
